@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fix a Datadog error"
+  short_description: "Find, reproduce and fix a Swell production error"
+  default_prompt: "Use $fix-datadog-error to find the next actionable Swell error, reproduce it, fix it locally and verify the result."
