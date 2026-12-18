@@ -18,7 +18,7 @@ Start on the user's explicit request to orchestrate the project. Keep the workfl
 An execution request such as `$orchestrate <Linear project or issue URL>` selects this workflow:
 
 - Create one persistent worker chat and isolated worktree per PR.
-- Communicate directly in both directions between the orchestrator and its workers for assignments, steering, questions, status, blockers, and results.
+- Workers report meaningful milestones, blockers, and completion directly to the orchestrator. Confirm each worker started, then yield when the workers can proceed independently.
 - Keep the Linear plan current and delegate implementation, investigation, checks, PR actions, and follow-up corrections.
 - After compliance review, implementation critique, and verification, have workers commit, push, and create draft PRs, then address CI and automated feedback and return verified results for the user's personal review.
 
@@ -79,6 +79,10 @@ Treat reports as evidence for their stated assignment and version. A repeated re
 
 ## Continue and finish
 
-On each continuation, recover current state, reconcile changes, correct or dispatch work, and update the compact record. Use supported completion delivery or an authorized continuation mechanism. Follow current runtime rules for active monitoring; verify wakeup support before promising unattended progress. Save the next trigger and action when yielding. Avoid repeated idle polling and overlapping monitors.
+After confirming startup, dispatch any other unblocked assignments, record the next trigger and action, and end the turn. Resume on a worker report or user steering. Wait for a worker result only when another assignment is blocked on that specific result and a bounded wait can unblock it. The worker owns CI and review monitoring.
 
-Report meaningful milestones and blockers in terms of the whole outcome: what is verified, what remains, what blocks it, and who acts next. Finish an agreed stage only when its acceptance criteria are established. Leave new PRs draft for the user's review and preserve review-status changes the user has already made. Retain their owners for further steering, and distinguish pending human review, merge, deployment, and live validation. Clean up only managed monitors and chats within their authorized lifecycle.
+On each continuation, recover current state, reconcile changes, correct or dispatch work, and update the compact record. Use supported worker report delivery. If delivery is unavailable, record where the worker will leave its report and what will trigger resumption.
+
+Report meaningful milestones and blockers in terms of the whole outcome: what is verified, what remains, what blocks it, and who acts next. Finish an agreed stage only when its acceptance criteria are established. Leave new PRs draft for the user's review and preserve review-status changes the user has already made.
+
+At each project handoff or resumption, close out finished worker assignments. Once the PR is confirmed merged or closed and the worker has finished its assignment, record the outcome and archive the worker chat. Keep the owner available while the PR is open or assigned follow-up remains.

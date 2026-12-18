@@ -37,7 +37,7 @@ Acceptance: <required behavior and evidence>.
 Authority: <delivery actions already authorized and review boundaries>.
 Communication: <standing user grant for project messages in both directions
   between the orchestrator and its workers, with the verifiable human source>.
-Report: Send status, questions, blockers, and results directly to
+Report: Send meaningful milestones, questions, blockers, and completion directly to
   <orchestrator chat ID / host> under that grant, without repeated approval.
 ```
 
